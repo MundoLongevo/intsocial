@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Os 8 Componentes da Inteligência Social — Goleman</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --paper: #faf7f2;
+  --ink: #1a1714;
+  --ink-soft: #4a4540;
+  --ink-muted: #8a8278;
+  --gold: #8b6914;
+  --gold-light: #c49a2a;
+  --teal: #1a6b6b;
+  --teal-light: #2a9090;
+  --rose: #8b2a2a;
+  --lavender: #4a3a7a;
+  --rule: #d8d0c4;
+  --awareness-bg: rgba(26,107,107,0.06);
+  --awareness-border: rgba(26,107,107,0.25);
+  --facility-bg: rgba(139,105,20,0.06);
+  --facility-border: rgba(139,105,20,0.25);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* ── Header ── */
+header {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 64px 48px 56px;
+  position: relative;
+}
+
+.h-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 20px;
+}
+
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: #faf7f2;
+  margin-bottom: 6px;
+}
+
+header h1 em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.h-sub {
+  font-size: 14px;
+  color: rgba(250,247,242,0.5);
+  margin-top: 16px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+.h-map {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.h-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 6px 14px;
+  border-radius: 3px;
+  letter-spacing: 1px;
+}
+.h-pill.awareness { background: rgba(26,107,107,0.3); color: #7ecece; border: 1px solid rgba(126,206,206,0.3); }
+.h-pill.facility { background: rgba(196,154,42,0.2); color: #d4a83a; border: 1px solid rgba(212,168,58,0.3); }
+
+/* ── Layout ── */
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 72px 40px;
+}
+
+/* ── Intro strip ── */
+.intro-strip {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 32px 36px;
+  margin-bottom: 72px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.strip-col { }
+.strip-col h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.strip-col h3.awareness { color: var(--teal); }
+.strip-col h3.facility { color: var(--gold); }
+.strip-col p { font-size: 14px; color: var(--ink-soft); }
+.strip-col .items {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.strip-item {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.strip-item.a { background: var(--awareness-bg); border: 1px solid var(--awareness-border); color: var(--teal); }
+.strip-item.f { background: var(--facility-bg); border: 1px solid var(--facility-border); color: var(--gold); }
+.strip-item .n { opacity: 0.5; }
+
+.strip-divider {
+  width: 1px;
+  background: var(--rule);
+  align-self: stretch;
+  display: block;
+}
+
+/* ── Section headers ── */
+.domain-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.domain-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.12;
+}
+
+.domain-title {
+  flex: 1;
+}
+
+.domain-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.domain-label.awareness { color: var(--teal); }
+.domain-label.facility { color: var(--gold); }
+
+.domain-title h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.domain-title h2.awareness { color: var(--teal); }
+.domain-title h2.facility { color: var(--gold); }
+
+.domain-title p {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+/* ── Component cards ── */
+.component {
+  margin-bottom: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid var(--rule);
+}
+.component:last-child { border-bottom: none; }
+
+.comp-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.comp-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+  padding-top: 6px;
+  flex-shrink: 0;
+  width: 20px;
+}
+
+.comp-titles h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.comp-titles h3.awareness { color: var(--teal); }
+.comp-titles h3.facility { color: var(--gold); }
+
+.comp-titles .en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 1px;
+}
+
+.road-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.road-low { background: rgba(139,42,42,0.08); color: var(--rose); border: 1px solid rgba(139,42,42,0.2); }
+.road-high { background: rgba(74,58,122,0.08); color: var(--lavender); border: 1px solid rgba(74,58,122,0.2); }
+.road-both { background: rgba(26,23,20,0.06); color: var(--ink-soft); border: 1px solid var(--rule); }
+
+.comp-body { padding-left: 40px; }
+
+.comp-def {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.comp-body p {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+/* ── Detail boxes ── */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.detail-box {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 18px 20px;
+}
+
+.detail-box .d-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.detail-box p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin-bottom: 0;
+}
+
+.detail-box.presente .d-label { color: var(--teal); }
+.detail-box.ausente .d-label { color: var(--rose); }
+
+/* ── Case ── */
+.case {
+  background: var(--paper);
+  border-left: 3px solid var(--rule);
+  padding: 20px 24px;
+  margin: 20px 0;
+  border-radius: 0 3px 3px 0;
+}
+
+.case .c-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.case p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.case p:last-child { margin-bottom: 0; }
+
+.case.awareness { border-left-color: var(--teal-light); }
+.case.facility { border-left-color: var(--gold-light); }
+
+/* ── Quote ── */
+blockquote {
+  margin: 20px 0;
+  padding: 16px 20px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+blockquote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 6px !important;
+}
+
+blockquote .attr {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-muted);
+  font-style: normal;
+}
+
+/* ── Domain separator ── */
+.domain-section {
+  margin-bottom: 80px;
+}
+
+.domain-sep {
+  border: none;
+  border-top: 3px double var(--rule);
+  margin: 80px 0;
+}
+
+/* ── Footer ── */
+footer {
+  background: var(--ink);
+  color: rgba(250,247,242,0.4);
+  padding: 28px 40px;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+  main { padding: 48px 20px; }
+  header { padding: 48px 20px; }
+  .intro-strip { grid-template-columns: 1fr; }
+  .strip-divider { display: none; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .comp-body { padding-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <p class="h-eyebrow">Goleman, 2006 · Social Intelligence · Mapa Conceitual</p>
+  <h1>Os <em>8 Componentes</em><br>da Inteligência Social</h1>
+  <p class="h-sub">O que compõe cada domínio — em profundidade, com casos e distinções precisas</p>
+  <div class="h-map">
+    <span class="h-pill awareness">01 CONSCIÊNCIA SOCIAL · 4 componentes</span>
+    <span class="h-pill facility">02 FACILIDADE SOCIAL · 4 componentes</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ── Mapa Geral ── -->
+<div class="intro-strip">
+  <div class="strip-col">
+    <h3 class="awareness">Consciência Social</h3>
+    <p>O que <strong>percebo</strong> sobre os outros. Opera do instintivo ao analítico. Envolve sentir, escutar, entender e ler o ambiente.</p>
+    <div class="items">
+      <div class="strip-item a"><span class="n">01</span> Empatia Primordial</div>
+      <div class="strip-item a"><span class="n">02</span> Sintonia</div>
+      <div class="strip-item a"><span class="n">03</span> Precisão Empática</div>
+      <div class="strip-item a"><span class="n">04</span> Cognição Social</div>
+    </div>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="strip-col">
+    <h3 class="facility">Facilidade Social</h3>
+    <p>O que <strong>faço</strong> com o que percebi. Consciência sem facilidade paralisa. Facilidade sem consciência, manipula.</p>
+    <div class="items">
+      <div class="strip-item f"><span class="n">05</span> Sincronismo</div>
+      <div class="strip-item f"><span class="n">06</span> Autopresentação</div>
+      <div class="strip-item f"><span class="n">07</span> Influência</div>
+      <div class="strip-item f"><span class="n">08</span> Cuidado</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════ -->
+<!-- DOMÍNIO I — CONSCIÊNCIA SOCIAL  -->
+<!-- ════════════════════════════════ -->
+
+<div class="domain-section">
+
+  <div class="domain-header">
+    <div class="domain-number" style="color:var(--teal);">I</div>
+    <div class="domain-title">
+      <div class="domain-label awareness">Domínio 01 · Social Awareness</div>
+      <h2 class="awareness">Consciência Social</h2>
+      <p>O espectro que vai de sentir instantaneamente o estado interno do outro até compreender situações sociais complexas.</p>
+    </div>
+  </div>
+
+
+  <!-- ── 01. Empatia Primordial ── -->
+  <div class="component">
+    <div class="comp-head">
+      <div class="comp-number">01</div>
+      <div class="comp-titles">
+        <h3 class="awareness">Empatia Primordial</h3>
+        <div class="en">PRIMAL EMPATHY</div>
+        <span class="road-tag road-low">Via Baixa · Instintiva · Não-verbal</span>
+      </div>
+    </div>
+
+    <div class="comp-body">
+      <p class="comp-def">Sentir com o outro. Captar o estado emocional alheio diretamente pelo canal não-verbal — antes de qualquer palavra, antes de qualquer análise.</p>
+
+      <p>É o nível mais primitivo e mais imediato de contato emocional. Opera pelos neurônios-espelho: quando vemos a expressão de alguém, nosso cérebro recria internamente aquela emoção — não como simulação mental, mas como ativação real dos mesmos circuitos. A empatia primordial não é conclusão. É ressonância.</p>
+
+      <p>Goleman é enfático: mesmo quando paramos de falar, não paramos de emitir sinais emocionais. O rosto vaza. O corpo vaza. A voz vaza. Quem tem empatia primordial bem calibrada lê esses sinais antes de processá-los conscientemente — como um músico que ouve uma dissonância antes de nomeá-la.</p>
+
+      <div class="detail-grid">
+        <div class="detail-box presente">
+          <div class="d-label">✓ Quando está presente</div>
+          <p>A pessoa sente que algo está "errado" na sala antes de qualquer dado objetivo. Detecta o desconforto em uma voz "normal", a raiva atrás de um sorriso, o medo atrás de uma postura confiante.</p>
+        </div>
+        <div class="detail-box ausente">
+          <div class="d-label">✗ Quando está ausente</div>
+          <p>A pessoa responde ao que foi dito, não ao que foi sentido. Age como se o interlocutor fosse apenas um transmissor de palavras — e se espanta quando a relação "esfria sem motivo".</p>
+        </div>
+      </div>
+
+      <div class="case awareness">
+        <div class="c-label">Caso · Trabalho</div>
+        <p>Um diretor convoca sua equipe para um feedback coletivo. Ao entrar na sala, percebe — sem que ninguém diga nada — que o clima está carregado. Há um peso diferente no silêncio, nos ombros, na forma como as pessoas seguram os copos. Antes de começar a reunião, ele diz: "Percebo que algo está pesando aqui hoje. O que aconteceu?" Isso só foi possível porque a empatia primordial funcionou. Sem ela, ele teria lido os slides e sentido, depois, que "a reunião não foi bem".</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── 02. Sintonia ── -->
+  <div class="component">
+    <div class="comp-head">
+      <div class="comp-number">02</div>
+      <div class="comp-titles">
+        <h3 class="awareness">Sintonia</h3>
+        <div class="en">ATTUNEMENT</div>
+        <span class="road-tag road-both">Via Baixa + Alta · Presença Ativa</span>
+      </div>
+    </div>
+
+    <div class="comp-body">
+      <p class="comp-def">Escutar com presença plena e receptividade total. Sintonizar-se com a pessoa — não apenas captar o sinal, mas ressoar com ele.</p>
+
+      <p>Goleman distingue empatia primordial de sintonia com precisão cirúrgica: a empatia primordial é automática e instantânea; a sintonia é uma escolha — uma qualidade de atenção que se sustenta deliberadamente. É a diferença entre sentir um sinal de rádio e ajustar a antena para recebê-lo com clareza.</p>
+
+      <p>Attunement é o fundamento do rapport genuíno. Exige que o ouvinte suspenda a própria agenda — não apenas o celular, mas a voz interior que já está formulando respostas, julgamentos, interpretações. Falar <em>para</em> alguém é monólogo. Falar <em>com</em> alguém — com sintonia — é criação mútua. O resultado da conversa emerge do encontro, não de uma das partes.</p>
+
+      <blockquote>
+        <p>"A sintonia é uma presença completamente sustentada que facilita o rapport — uma escuta profunda. Falar em direção a uma pessoa em vez de ouvi-la sequestra a conversa."</p>
+        <span class="attr">— Goleman, Notas sobre IS, Florida Mediation Group</span>
+      </blockquote>
+
+      <div class="detail-grid">
+        <div class="detail-box presente">
+          <div class="d-label">✓ Quando está presente</div>
+          <p>A pessoa com quem falamos sente que "foi realmente ouvida". Não apenas escutada — ouvida. Há um relaxamento físico, um fluxo na conversa, uma sensação de que o outro "estava lá de verdade".</p>
+        </div>
+        <div class="detail-box ausente">
+          <div class="d-label">✗ Quando está ausente</div>
+          <p>Conversas com profissionais que "escutam para responder". Perguntas que chegam antes de a fala anterior ter terminado. A outra pessoa se fecha — instintivamente sente que está interagindo com uma agenda, não com uma pessoa.</p>
+        </div>
+      </div>
+
+      <div class="case awareness">
+        <div class="c-label">Caso · Trabalho</div>
+        <p>Dois líderes recebem o mesmo colaborador em crise. O primeiro escuta os fatos, dá três sugestões objetivas e encerra a reunião com eficiência. O segundo escuta sem interromper, faz uma pergunta, escuta mais. O colaborador sai da reunião do primeiro com orientações. Sai da reunião do segundo com energia para agir. A diferença não foi competência técnica — foi sintonia. Sintonia não é lentidão. É qualidade de presença.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── 03. Precisão Empática ── -->
+  <div class="component">
+    <div class="comp-head">
+      <div class="comp-number">03</div>
+      <div class="comp-titles">
+        <h3 class="awareness">Precisão Empática</h3>
+        <div class="en">EMPATHIC ACCURACY</div>
+        <span class="road-tag road-high">Via Alta · Cognitiva · Deliberada</span>
+      </div>
+    </div>
+
+    <div class="comp-body">
+      <p class="comp-def">Compreender com exatidão os pensamentos, sentimentos e intenções do outro — não apenas senti-los, mas interpretá-los corretamente.</p>
+
+      <p>Se a empatia primordial é o radar que detecta o sinal, a precisão empática é a inteligência que o decodifica. Ela exige mais do que instinto: exige atenção, experiência, e o cotejamento do sinal não-verbal com o contexto. Opera principalmente pela Via Alta — o córtex pré-frontal entra em cena para interpretar o que a amígdala já sinalizou.</p>
+
+      <p>Goleman chama esta capacidade de "talvez a competência essencial" da Inteligência Social, e o inventário de quem a demonstra é revelador: os melhores negociadores, os diplomatas mais eficazes, os políticos mais eleitos, os vendedores mais produtivos, os professores mais efetivos e os terapeutas mais competentes. Em todos esses casos, o que os distingue dos medianos é a capacidade de ler com precisão o que o outro realmente sente e quer — por baixo do que diz.</p>
+
+      <div class="detail-grid">
+        <div class="detail-box presente">
+          <div class="d-label">✓ Quando está presente</div>
+          <p>O profissional entende a diferença entre o que o cliente pede e o que o cliente precisa. Sabe quando um "sim" é um não disfarçado. Percebe que a raiva na superfície encobre medo no fundo.</p>
+        </div>
+        <div class="detail-box ausente">
+          <div class="d-label">✗ Quando está ausente</div>
+          <p>"Mindblindness" — o nome que Goleman dá à cegueira empática. A pessoa responde ao texto, não ao subtexto. Confunde silêncio com concordância, educação com aprovação, tensão com desinteresse.</p>
+        </div>
+      </div>
+
+      <div class="case awareness">
+        <div class="c-label">Caso · Negociação</div>
+        <p>Em uma negociação de projeto, o cliente diz: "O prazo está bom, podemos assinar." O tom é neutro, os braços ligeiramente cruzados, o contato visual brevemente desviado. Um negociador com baixa precisão empática assina aliviado. Um com alta precisão empática percebe a incongruência e diz: "Antes de avançarmos — tem algo no prazo que ainda não te convenceu completamente?" O cliente para. E então conta o verdadeiro problema. O negociador de alta IS ganhou a confiança do cliente. O outro ganhou apenas o contrato — por enquanto.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── 04. Cognição Social ── -->
+  <div class="component">
+    <div class="comp-head">
+      <div class="comp-number">04</div>
+      <div class="comp-titles">
+        <h3 class="awareness">Cognição Social</h3>
+        <div class="en">SOCIAL COGNITION</div>
+        <span class="road-tag road-high">Via Alta · Analítica · Contextual</span>
+      </div>
+    </div>
+
+    <div class="comp-body">
+      <p class="comp-def">Saber como o mundo social funciona — compreender regras não escritas, hierarquias invisíveis, normas culturais e o mapa de poder real de qualquer grupo.</p>
+
+      <p>Os três componentes anteriores focam no indivíduo diante de mim. A cognição social expande o foco para o sistema: o grupo, a organização, a cultura. É a capacidade de ler não apenas <em>uma</em> pessoa, mas a teia de relações ao redor dela — quem influencia quem, o que não pode ser dito em qual contexto, quais são as alianças invisíveis que movem as decisões reais.</p>
+
+      <p>Goleman observa um ponto sutil mas crítico: ter o <em>conhecimento</em> das normas sociais não é suficiente. Uma pessoa pode saber intelectualmente que certo comportamento é inadequado em determinado contexto e ainda assim não conseguir mobilizar esse conhecimento em tempo real. Quando isso ocorre, diz-se que a pessoa é "socialmente desajeitada" — tem a teoria mas não a prática. A cognição social plena inclui conseguir usar esse mapa no momento da interação, não apenas depois.</p>
+
+      <div class="detail-grid">
+        <div class="detail-box presente">
+          <div class="d-label">✓ Quando está presente</div>
+          <p>A pessoa sabe que determinado tema acende tensão naquele grupo. Percebe que a decisão já foi tomada antes da reunião. Identifica quem tem influência real versus quem tem o título. Navega diferentes culturas organizacionais com fluidez.</p>
+        </div>
+        <div class="detail-box ausente">
+          <div class="d-label">✗ Quando está ausente</div>
+          <p>A pessoa com alta inteligência analítica mas baixa cognição social constantemente diz "a coisa certa no momento errado" ou "a coisa certa para a pessoa errada". Tecnicamente precisa — socialmente desastrosa.</p>
+        </div>
+      </div>
+
+      <div class="case awareness">
+        <div class="c-label">Caso · Cultura organizacional</div>
+        <p>Uma consultora recém-chegada a um banco identifica rapidamente uma ineficiência grave no processo de crédito. Ela tem razão — os dados confirmam. Na primeira reunião com a liderança, apresenta sua análise diretamente, com slides e comparativos. O resultado: o projeto é arquivado. Ela não percebeu que a ineficiência era protegida por um gestor sênior com alto capital político, que a reunião era um rito de aprovação — não um espaço de debate — e que propostas de mudança estrutural precisavam ser apresentadas em conversas privadas antes de entrar em plenárias. Alta competência analítica. Baixa cognição social. Custo: zero impacto.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- fim domain-section awareness -->
+
+<hr class="domain-sep">
+
+<!-- ════════════════════════════════ -->
+<!-- DOMÍNIO II — FACILIDADE SOCIAL  -->
+<!-- ════════════════════════════════ -->
+
+<div class="domain-section">
+
+  <div class="domain-header">
+    <div class="domain-number" style="color:var(--gold);">II</div>
+    <div class="domain-title">
+      <div class="domain-label facility">Domínio 02 · Social Facility</div>
+      <h2 class="facility">Facilidade Social</h2>
+      <p>Perceber não garante interagir bem. A Facilidade Social traduz a consciência em ação fluida, eficaz e genuína.</p>
+    </div>
+  </div>
+
+
+  <!-- ── 05. Sincronismo ── -->
+  <div class="component">
+    <div class="comp-head">
+      <div class="comp-number">05</div>
+      <div class="comp-titles">
+        <h3 class="facility">Sincronismo</h3>
+        <div class="en">SYNCHRONY</div>
+        <span class="road-tag road-low">Via Baixa · Não-verbal · Automático</span>
+      </div>
+    </div>
+
+    <div class="comp-body">
+      <p class="comp-def">Interagir de forma fluida no nível não-verbal — dançar junto com o outro em ritmo, postura, tom e cadência, sem esforço consciente visível.</p>
+
+      <p>O sincronismo é o componente mais invisível da Facilidade Social. Ele não acontece nas palavras — acontece antes delas, por baixo delas, depois delas. É a coordenação espontânea de movimentos, velocidade de fala, volume, pausas, microexpressões e postura corporal que emerge quando duas pessoas estão genuinamente conectadas.</p>
+
+      <p>Pesquisas mostram que casais com longas décadas de convivência tendem a apresentar similaridades nos traços faciais — consequência de anos de danças emocionais que moldaram os mesmos músculos. O sincronismo bem-sucedido gera rapport imediato: a outra pessoa sente que "flui" com você sem saber por quê. A ausência de sincronismo — como o palestrante que fala rápido demais para uma plateia sonolenta, ou o consultor que mantém tom formal quando o ambiente pediu informalidade — cria fricção social difusa e difícil de nomear.</p>
+
+      <div class="detail-grid">
+        <div class="detail-box presente">
+          <div class="d-label">✓ Quando está presente</div>
+          <p>As pessoas dizem "foi uma conversa muito boa" sem conseguir identificar exatamente por quê. A reunião "fluiu". Há uma sensação de alinhamento que não depende de concordância no conteúdo — é uma sintonia de ritmo.</p>
+        </div>
+        <div class="detail-box ausente">
+          <div class="d-label">✗ Quando está ausente</div>
+          <p>Conversas que cansam sem motivo aparente. O outro "atropela" o ritmo. Há um desconforto difuso — como uma música levemente fora de tempo. A pessoa parece tecnicamente correta, mas algo "não encaixa".</p>
+        </div>
+      </div>
+
+      <div class="case facility">
+        <div class="c-label">Caso · Liderança</div>
+        <p>Dois líderes entram em uma reunião de crise. O primeiro fala em velocidade e volume normais — o ritmo do seu dia, não o da sala. Ele perde o grupo antes de terminar a primeira frase. O segundo entra, lê o ritmo do grupo (lento, pesado, carregado) e ajusta: voz mais baixa, ritmo mais vagaroso, pausas mais longas. Em dois minutos, o grupo está no mesmo tempo que ele. Ele não falou uma palavra diferente — mas foi ouvido de outra forma. Isso é sincronismo em ação.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── 06. Autopresentação ── -->
+  <div class="component">
+    <div class="comp-head">
+      <div class="comp-number">06</div>
+      <div class="comp-titles">
+        <h3 class="facility">Autopresentação</h3>
+        <div class="en">SELF-PRESENTATION</div>
+        <span class="road-tag road-high">Via Alta · Deliberada · Contextual</span>
+      </div>
+    </div>
+
+    <div class="comp-body">
+      <p class="comp-def">Saber como se apresentar de forma eficaz em diferentes contextos — transmitindo com precisão quem se é e o que se pretende, sem perder autenticidade.</p>
+
+      <p>Goleman distingue autopresentação de performance. Apresentar-se bem não é construir uma persona de fachada — é ter consciência suficiente de como a própria presença é recebida, e saber ajustá-la ao contexto sem deformá-la. É o que separa alguém que "parece nervoso mesmo quando está seguro" de alguém que consegue transmitir calma mesmo sob pressão.</p>
+
+      <p>Na vida profissional, a autopresentação envolve múltiplas dimensões simultâneas: o que se veste, o que se diz primeiro, o tom que se escolhe, o que se omite, a velocidade com que se entra em um espaço. Pesquisas citadas por Goleman indicam que professores com alta autopresentação conseguem transmitir expectativas comportamentais à turma sem verbalizá-las — a classe ajusta-se ao padrão da presença do docente. O mesmo vale para líderes, consultores e médicos.</p>
+
+      <div class="detail-grid">
+        <div class="detail-box presente">
+          <div class="d-label">✓ Quando está presente</div>
+          <p>A pessoa calibra sua presença conforme o contexto sem perder coerência interna. É informal onde o ambiente pede informalidade. É precisa onde o ambiente pede precisão. Nunca parece deslocada — mesmo em ambientes novos.</p>
+        </div>
+        <div class="detail-box ausente">
+          <div class="d-label">✗ Quando está ausente</div>
+          <p>Há uma desconexão entre o que a pessoa quer comunicar e o que efetivamente comunica. O brilho interno não aparece. Ou o oposto: a pessoa "aparece demais" para o contexto e gera desconforto sem perceber.</p>
+        </div>
+      </div>
+
+      <div class="case facility">
+        <div class="c-label">Caso · Consultoria</div>
+        <p>Um especialista com conhecimento excepcional chega a uma reunião com executivos para defender seu projeto. Apresenta tecnicamente — termos precisos, dados sólidos, gráficos impecáveis. A decisão é adiada. Ele não percebeu que aquela sala precisava de narrativa antes de dados, de conexão antes de argumento. Sua autopresentação estava calibrada para um congresso científico. O contexto pedia outra frequência. Não era questão de competência — era de leitura do palco.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── 07. Influência ── -->
+  <div class="component">
+    <div class="comp-head">
+      <div class="comp-number">07</div>
+      <div class="comp-titles">
+        <h3 class="facility">Influência</h3>
+        <div class="en">INFLUENCE</div>
+        <span class="road-tag road-both">Via Baixa + Alta · Intencional</span>
+      </div>
+    </div>
+
+    <div class="comp-body">
+      <p class="comp-def">Moldar o resultado de interações sociais — não pela força ou pela posição, mas pela leitura precisa do que o momento pede e pela resposta adequada a isso.</p>
+
+      <p>Influência, no modelo de Goleman, é o uso ético da percepção social acumulada. Ela não opera pela pressão — opera pela pertinência. O influenciador socialmente inteligente sabe <em>quando</em> falar, <em>como</em> enquadrar uma ideia, <em>para quem</em> dizer primeiro, e qual o canal mais eficaz para determinada mensagem em determinado contexto. Em suma: sabe usar o mapa que os três primeiros componentes desenharam.</p>
+
+      <p>Aqui é necessária uma distinção conceitual que Goleman faz com cuidado: influência não é manipulação. A manipulação usa a leitura do outro <em>contra</em> ele — para extrair algo em benefício próprio. A influência genuína usa a leitura do outro <em>a serviço</em> do encontro — para criar condições em que todos possam avançar. A diferença está menos na técnica e mais na intenção — e, crucialmente, no componente 08, o cuidado.</p>
+
+      <div class="detail-grid">
+        <div class="detail-box presente">
+          <div class="d-label">✓ Quando está presente</div>
+          <p>Pessoas que "conseguem convencer sem parecer que estão convencendo". Que sabem o momento exato de lançar uma ideia. Que escolhem a conversa privada antes do plenário. Que adaptam o argumento sem abrir mão da substância.</p>
+        </div>
+        <div class="detail-box ausente">
+          <div class="d-label">✗ Quando está ausente</div>
+          <p>Profissionais com ótimas ideias que "não passam de jeito nenhum". A ideia chega sempre no momento errado, pelo canal errado, para a pessoa errada. O conteúdo é sólido — o veículo não foi calibrado.</p>
+        </div>
+      </div>
+
+      <div class="case facility">
+        <div class="c-label">Caso · Gestão de mudança</div>
+        <p>Uma gerente precisa implantar uma mudança de processo que sabe que vai gerar resistência. Em vez de apresentar o projeto na reunião geral — que seria o caminho formal —, ela identifica os três formadores de opinião do grupo e faz conversas individuais na semana anterior. Ouve as objeções, ajusta dois pontos do projeto, e chega à reunião com três aliados que já entendem a proposta. O que poderia ter sido um confronto torna-se uma discussão. Não houve manipulação — houve leitura social precisa e uso estratégico do momento. IS como ferramenta de liderança.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── 08. Cuidado ── -->
+  <div class="component">
+    <div class="comp-head">
+      <div class="comp-number">08</div>
+      <div class="comp-titles">
+        <h3 class="facility">Cuidado</h3>
+        <div class="en">CONCERN</div>
+        <span class="road-tag road-low">Via Baixa · Visceral · Ético</span>
+      </div>
+    </div>
+
+    <div class="comp-body">
+      <p class="comp-def">Importar-se genuinamente com as necessidades do outro e agir a partir desse cuidado — não como técnica, mas como orientação fundamental.</p>
+
+      <p>O Cuidado é o componente mais simples de definir e o mais difícil de falsificar. É onde Goleman planta a bússola ética de toda a Inteligência Social. Sem ele, todos os outros sete componentes podem ser mobilizados para a manipulação: empatia primordial para identificar vulnerabilidades, sintonia para construir falsa intimidade, precisão empática para saber qual argumento funcionará, cognição social para manobrar o ambiente, sincronismo para criar rapport artificial, autopresentação para construir uma persona de confiança, e influência para extrair o que se quer. Isso não é IS — é o perfil maquiavélico da Dark Triad.</p>
+
+      <p>O Cuidado opera principalmente pela Via Baixa porque é uma orientação visceral, pré-reflexiva. Não se trata de decidir se importar — trata-se de que o impulso de importar-se já está lá, antecedendo qualquer cálculo. Goleman conecta o Cuidado à tendência altruísta que os neurônios-espelho sustentam: o sistema nervoso humano está "pré-sintonizado" para a bondade, cooperação e compaixão — desde que os outros componentes da IS não sejam bloqueados por trauma, cultura ou estrutura de personalidade.</p>
+
+      <blockquote>
+        <p>"O Cuidado é o que separa a IS como arte relacional da IS como arma social. Ele não é ornamento — é o que dá direção a todos os outros componentes."</p>
+        <span class="attr">— síntese a partir de Goleman, 2006, cap. 6</span>
+      </blockquote>
+
+      <div class="detail-grid">
+        <div class="detail-box presente">
+          <div class="d-label">✓ Quando está presente</div>
+          <p>A pessoa "vai além" não porque isso a favorece, mas porque se importa genuinamente. O cuidado é percebido pela outra parte sem necessidade de declaração — ele vaza pelos gestos, pela atenção real, pela pergunta que vai além do protocolo.</p>
+        </div>
+        <div class="detail-box ausente">
+          <div class="d-label">✗ Quando está ausente</div>
+          <p>Relações de trabalho que, mesmo eficientes, parecem frias e extrativas. Líderes que "fazem tudo certo" mas não inspiram lealdade genuína. Há um vazio que as pessoas sentem mas não sabem nomear — é o cuidado que falta.</p>
+        </div>
+      </div>
+
+      <div class="case facility">
+        <div class="c-label">Caso · Liderança servidora</div>
+        <p>Uma gerente recebe um colaborador que pede licença por questões de saúde mental. Ela poderia tratar o caso como procedimento de RH — e estaria tecnicamente correta. Em vez disso, ela diz: "Antes de falar sobre o processo, quero entender como você está." Reserva quarenta minutos de atenção real. Ao final, cuida dos trâmites — mas começa pelo ser humano. Dois meses depois, quando o colaborador retorna, ele tem uma lealdade que nenhum bônus compraria. Não foi técnica. Foi Cuidado. E o sistema de neurônios-espelho de toda a equipe — que observou como esse caso foi tratado — registrou a mensagem: aqui, as pessoas importam.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- fim domain-section facility -->
+
+
+<!-- ── Nota de integração ── -->
+<div style="background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:32px 36px;margin-top:20px;">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--ink-muted);margin-bottom:12px;text-transform:uppercase;">Nota de Integração</div>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;color:var(--ink);margin-bottom:14px;">Os 8 componentes não são independentes — eles se constroem em camadas.</p>
+  <p style="font-size:14px;color:var(--ink-soft);margin-bottom:10px;">A empatia primordial detecta o sinal. A sintonia afina a escuta. A precisão empática decodifica a intenção. A cognição social posiciona tudo isso em um mapa contextual. Então a Facilidade Social entra: o sincronismo alinha o ritmo, a autopresentação calibra a presença, a influência usa o mapa — e o cuidado dá a direção ética de tudo isso.</p>
+  <p style="font-size:14px;color:var(--ink-soft);">Alguém pode ter os componentes 1 a 7 funcionando com maestria e ainda assim ser socialmente destruidor — se o componente 8 estiver ausente. E alguém com muito cuidado mas pouca precisão empática pode ferir por incompreensão, não por má intenção. A IS completa exige os 8.</p>
+</div>
+
+</main>
+
+<footer>
+  Os 8 Componentes da Inteligência Social · Goleman, 2006 · Material de aula — Pós-Graduação IBMEC-DF
+</footer>
+
+</body>
+</html>
